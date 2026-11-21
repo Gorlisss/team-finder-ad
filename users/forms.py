@@ -1,5 +1,3 @@
-import re
-
 from django import forms
 from django.contrib.auth import authenticate
 from django.contrib.auth.forms import PasswordChangeForm
@@ -7,9 +5,8 @@ from django.contrib.auth.password_validation import validate_password
 
 from team_finder.validators import validate_github_url
 
+from .constants import ABOUT_MAX_LENGTH, PHONE_PATTERN
 from .models import User
-
-PHONE_RE = re.compile(r"^(\+7|8)\d{10}$")
 
 
 class RegisterForm(forms.ModelForm):
@@ -21,7 +18,7 @@ class RegisterForm(forms.ModelForm):
 
     def clean_password(self):
         password = self.cleaned_data["password"]
-        validate_password(password)  # валидаторы из AUTH_PASSWORD_VALIDATORS
+        validate_password(password) 
         return password
 
     def save(self, commit=True):
@@ -63,7 +60,7 @@ class EditProfileForm(forms.ModelForm):
         model = User
         fields = ("name", "surname", "avatar", "about", "phone", "github_url")
         widgets = {"about": forms.Textarea(
-            attrs={"rows": 4, "maxlength": 256}
+            attrs={"rows": 4, "maxlength": ABOUT_MAX_LENGTH}
             )
         }
 
@@ -71,7 +68,7 @@ class EditProfileForm(forms.ModelForm):
         phone = (self.cleaned_data.get("phone") or "").strip()
         if not phone:
             return None
-        if not PHONE_RE.match(phone):
+        if not PHONE_PATTERN.match(phone):
             raise forms.ValidationError(
                 "Телефон должен быть в формате 8XXXXXXXXXX или +7XXXXXXXXXX."
             )
@@ -92,4 +89,4 @@ class EditProfileForm(forms.ModelForm):
 
 
 class ChangePasswordForm(PasswordChangeForm):
-    """Поля: old_password, new_password1, new_password2."""
+    pass

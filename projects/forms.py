@@ -6,12 +6,6 @@ from .models import Project
 
 
 class ProjectForm(forms.ModelForm):
-    status = forms.ChoiceField(
-        label="Статус",
-        choices=[(Project.STATUS_OPEN, "Открыт"),
-                 (Project.STATUS_CLOSED, "Закрыт")],
-    )
-
     class Meta:
         model = Project
         fields = ("name", "description", "github_url", "status")

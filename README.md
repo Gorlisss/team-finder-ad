@@ -84,13 +84,16 @@ flake8 .                   # PEP 8
 
 ## Переменные окружения (`.env`)
 
-| Переменная            | Назначение                                                  |
-|-----------------------|-------------------------------------------------------------|
-| DJANGO_SECRET_KEY     | Секретный ключ Django                                       |
-| DJANGO_DEBUG          | Режим отладки (`True` — раздаются загруженные аватары)      |
-| POSTGRES_DB / USER / PASSWORD | Параметры базы данных                               |
-| POSTGRES_HOST / PORT  | Адрес базы данных (`localhost` и `5432`)                    |
-| TASK_VERSION          | Номер варианта шаблонов (`1` → папка `templates_var1`)      |
+| Переменная            | Назначение                                                           |
+|-----------------------|----------------------------------------------------------------------|
+| DJANGO_SECRET_KEY     | Секретный ключ Django                                                |
+| DJANGO_DEBUG          | Режим отладки (`True` — раздаются загруженные аватары)               |
+| DJANGO_ALLOWED_HOSTS  | Разрешённые хосты через запятую (по умолчанию `localhost, 127.0.0.1`)|
+| POSTGRES_DB           | Название базы данных                                                 |
+| POSTGRES_USER         | Пользователь базы данных                                             |
+| POSTGRES_PASSWORD     | Пароль пользователя базы данных                                      |
+| POSTGRES_HOST         | Адрес базы данных (`localhost`)                                      |
+| POSTGRES_PORT         | Порт базы данных (`5432`)                                            |
 
 ## Адреса страниц
 
@@ -98,6 +101,12 @@ flake8 .                   # PEP 8
 `/projects/create-project/`, `/users/list/`, `/users/<id>/`, `/users/edit-profile/`,
 `/users/change-password/`, `/users/register/`, `/users/login/`, `/admin/`.
 
+## Автор
+
+Елизавета Горлова
+
+- GitHub: https://github.com/Gorlisss
+- Почта: lizzz1001@yandex.ru
 
 
 

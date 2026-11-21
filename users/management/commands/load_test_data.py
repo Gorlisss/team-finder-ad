@@ -36,7 +36,10 @@ PROJECTS = [
 
 
 class Command(BaseCommand):
-    help = "Создаёт тестовых пользователей и проекты (повторный запуск безопасен)."
+    help = (
+        "Создаёт тестовых пользователей и проекты "
+        "(повторный запуск безопасен)."
+    ),
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -52,7 +55,8 @@ class Command(BaseCommand):
 
         if not User.objects.filter(email="admin@example.com").exists():
             User.objects.create_superuser(
-                "admin@example.com", "admin12345", name="Админ", surname="Админов"
+                "admin@example.com", "admin12345", name="Админ",
+                surname="Админов"
             )
 
         for owner, name, description, status, members, fans in PROJECTS:
@@ -63,7 +67,8 @@ class Command(BaseCommand):
             )
             if not created:
                 continue
-            project.participants.add(users[owner], *[users[m] for m in members])
+            project.participants.add(users[owner],
+                                     *[users[m] for m in members])
             for fan in fans:
                 users[fan].favorites.add(project)
 

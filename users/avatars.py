@@ -35,11 +35,13 @@ def _load_font(size):
 def generate_avatar(name):
     """Возвращает ContentFile с PNG: первая буква имени на однотонном фоне."""
     letter = (name or "?").strip()[:1].upper() or "?"
-    image = Image.new("RGB", (AVATAR_SIZE, AVATAR_SIZE), random.choice(BACKGROUND_COLORS))
+    image = Image.new("RGB", (AVATAR_SIZE, AVATAR_SIZE),
+                      random.choice(BACKGROUND_COLORS))
     draw = ImageDraw.Draw(image)
     font = _load_font(int(AVATAR_SIZE * 0.55))
     draw.text(
-        (AVATAR_SIZE / 2, AVATAR_SIZE / 2), letter, font=font, fill=LETTER_COLOR, anchor="mm"
+        (AVATAR_SIZE / 2, AVATAR_SIZE / 2), letter, font=font,
+        fill=LETTER_COLOR, anchor="mm"
     )
     buffer = BytesIO()
     image.save(buffer, format="PNG")
